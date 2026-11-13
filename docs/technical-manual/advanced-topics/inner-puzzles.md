@@ -54,3 +54,9 @@ The filter functions return information extracted from the solution condition(s)
 The inner puzzle should ideally be able to output solution conditions of arbitrary form, so that there is no limitation on what spends are possible.
 
 The [standard transaction puzzle](https://chialisp.com/standard-transactions/#code) fulfils those criteria, making it safe to use as inner puzzle for all protocol coins. This is also what the app does.
+
+### Signatures
+
+Owner inner puzzles must authorize spends with ```AGG_SIG_ME``` signatures, which commit to the ID of the coin being spent. Other signature conditions, such as ```AGG_SIG_PUZZLE```, ```AGG_SIG_PUZZLE_AMOUNT``` or ```AGG_SIG_UNSAFE```, do not commit to the coin ID and are therefore not safe to use.
+
+The standard transaction puzzle signs with ```AGG_SIG_ME``` and thus meets this requirement.
