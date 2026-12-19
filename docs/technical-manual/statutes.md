@@ -193,7 +193,7 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (16) ```STATUTE_VAULT_AUCTION_PRICE_DECREASE_BPS```:
 
-(17) ```STATUTE_VAULT_AUCTION_MINIMUM_PRICE_FACTOR_BPS```:
+(17) ```STATUTE_VAULT_AUCTION_MINIMUM_PRICE_FACTOR_BPS```: Minimum auction price as a percentage (in BPS) of the auction start price. Must be greater than 0 and less than 10000, so that the minimum price is below the start price and the auction can be bid on.
 
 (18) ```STATUTE_VAULT_AUCTION_MINIMUM_BID_FLAT```:
 

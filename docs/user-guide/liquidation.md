@@ -130,7 +130,7 @@ A timed out auction can be restarted. This process continues ad infinitum until 
 * **Minimum Auction Price**
     * Statute index: 17
     * Statute name: ```STATUTE_VAULT_AUCTION_MINIMUM_PRICE_FACTOR_BPS```
-    * considerations: This value serves as an easily verifiable backstop to the implicit minimum auction price. As such it should be identical or very close to the implicit value.
+    * considerations: This value serves as an easily verifiable backstop to the implicit minimum auction price. As such it should be identical or very close to the implicit value. Must be greater than 0 and less than 10000.
 * **Absolute Minimum Bid**
     * Statute index: 18
     * Statute name: ```STATUTE_VAULT_AUCTION_MINIMUM_BID_FLAT```
