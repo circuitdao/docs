@@ -130,7 +130,7 @@ Apart from Announcer Price and inner puzzle hash, the mutate operation does not 
 
 ### Govern
 
-Governance can **approve** or **disapprove** Announcers. An Announcer that is not approved is referred to as **unapproved**, irrespective of whether it was never approved or was disapproved after the last time it was approved. An approved Announcer has the APPROVED curried arg set to 1, an unapproved Announcer has it set to 0. When governance disapproves an Announcer, up to the **Maximum Disapproval Penalty** — a fraction of the Announcer's deposit — may be slashed to cover the transaction cost of the operation.
+Governance can **approve** or **disapprove** Announcers. An Announcer that is not approved is referred to as **unapproved**, irrespective of whether it was never approved or was disapproved after the last time it was approved. An approved Announcer has the APPROVED curried arg set to 1, an unapproved Announcer has it set to 0. When governance disapproves an Announcer, a penalty may be slashed from the Announcer's deposit and paid as transaction fee. The penalty is set by the bill, as a fraction of the deposit in basis points of at most the **Maximum Disapproval Penalty**, and the deposit is reduced by exactly that amount. The bill's custom condition commits to the Announcer's launcher ID, whether to approve or disapprove it, and the penalty, so that whoever spends the Announcer to implement the bill cannot change the penalty. A bill approving an Announcer carries no penalty.
 
 ![Announcer govern coin spends diagram](./../../static/img/Announcer_govern_coin_spends_diagram.png)
 

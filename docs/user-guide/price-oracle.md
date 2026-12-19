@@ -120,7 +120,7 @@ Thanks to [identical spend aggregation](https://docs.chia.net/faq/#what-is-ident
 * **Maximum Disapproval Penalty**
     * Statute index: 38
     * Statute name: ```STATUTE_ANNOUNCER_DEACTIVATION_MAXIMUM_PENALTY_BPS```
-    * considerations: should be small enough to protect data providers from losing an unreasonable share of their deposit when disapproved. should be large enough to cover the transaction cost of a disapproval.
+    * considerations: should be small enough to protect data providers from losing an unreasonable share of their deposit when disapproved. should be large enough to cover the transaction cost of a disapproval. the penalty actually applied is set by each disapproval bill, up to this maximum.
 * **Announcer Cooldown**
     * Statute index: 39
     * Statute name: ```STATUTE_ANNOUNCER_DEACTIVATION_COOLDOWN_INTERVAL```
