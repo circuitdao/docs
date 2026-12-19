@@ -185,7 +185,7 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (12) ```STATUTE_VAULT_INITIATOR_INCENTIVE_BPS```:
 
-(13) ```STATUTE_VAULT_AUCTION_TTL```:
+(13) ```STATUTE_VAULT_AUCTION_TTL```: Number of seconds after which a liquidation auction times out. Must be greater than 120 (the maximum transaction block time), so that there is always a transaction block in which bids can be placed, and must not exceed 604800 (7 days), so that collateral cannot be stuck for an unreasonably long time in an auction that can neither be bid on nor restarted. The value in force when an auction is (re-)started is stored in the auction state and applies to that auction until it times out.
 
 (14) ```STATUTE_VAULT_AUCTION_STARTING_PRICE_FACTOR_BPS```:
 

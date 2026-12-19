@@ -114,7 +114,7 @@ A timed out auction can be restarted. This process continues ad infinitum until 
 * **Liquidation Auction TTL**
     * Statute index: 13
     * Statute name: ```STATUTE_VAULT_AUCTION_TTL```
-    * considerations: A higher value allows the auction price to go lower, which in some cases increases the likelihood that at least some of the debt can be recovered. However, it also increases the risk that the borrower will lose a substantial amount of assets needlessly if no bidders show up quickly enough. This is especially a risk as long as there are no professional market making firms running automated bots on Chia yet.
+    * considerations: A higher value allows the auction price to go lower, which in some cases increases the likelihood that at least some of the debt can be recovered. However, it also increases the risk that the borrower will lose a substantial amount of assets needlessly if no bidders show up quickly enough. This is especially a risk as long as there are no professional market making firms running automated bots on Chia yet. Must be greater than 120 seconds and no greater than 7 days. Changes only apply to auctions (re-)started after the change.
 * **Starting Price Factor (SPF)**
     * Statute index: 14
     * Statute name: ```STATUTE_VAULT_AUCTION_STARTING_PRICE_FACTOR_BPS```

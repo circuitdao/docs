@@ -41,7 +41,7 @@ Keeper operations:
 
 ### Start auction
 
-Starts or restarts a liquidation auction. A liquidation auction can be started if the value of the collateral, valued at the **Statutes Price**, is less than or equal to the vault's outstanding debt. A liquidation auction can be restarted if it has timed out and there is both debt and collateral left.
+Starts or restarts a liquidation auction. A liquidation auction can be started if the value of the collateral, valued at the **Statutes Price**, is less than or equal to the vault's outstanding debt. A liquidation auction can be restarted if it has timed out and there is both debt and collateral left. Whether an auction has timed out is determined by the ```auction_ttl``` in its auction state, not by the current value of ```STATUTE_VAULT_AUCTION_TTL```. A change to the Statute therefore only affects auctions (re-)started after the change.
 
 The keeper that executes the start operation is referred to as the **initiator**. Executing the start operation entitles the initiator to the [initiator incentive](../../user-guide/liquidation#initiator-incentives), which will get paid to the ```initiator_puzzle_hash``` supplied by the initiator.
 
