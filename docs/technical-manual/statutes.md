@@ -161,9 +161,9 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (0) ```STATUTE_ORACLE_LAUNCHER_ID```: launcher ID of Oracle singleton
 
-(1) ```STATUTE_STABILITY_FEE_DF```: per-minute stability fee discount factor in millionths of a pip (100th of a basis point), e.g. 1.000 000 000 190, roughly equivalent to an annual DF of 1.05, which in turn is equivalent to a 5% APY
+(1) ```STATUTE_STABILITY_FEE_DF```: per-minute stability fee discount factor in millionths of a pip (100th of a basis point), e.g. 1.000 000 000 190, roughly equivalent to an annual DF of 1.05, which in turn is equivalent to a 5% APY. Must be at least 1 and less than 1.00001 (stored as 10000000000 and 10000100000 respectively), the latter being ca. 19,071% APY. The cap prevents the cumulative discount factors from blowing up.
 
-(2) ```STATUTE_INTEREST_DF```: per-minute interest discount factor in millionths of a pip (100th of a basis point), e.g. 1. 000 000 000 190, roughly equivalent to an annual DF of 1.05, which in turn is equivalent to a 5% APY
+(2) ```STATUTE_INTEREST_DF```: per-minute interest discount factor in millionths of a pip (100th of a basis point), e.g. 1. 000 000 000 190, roughly equivalent to an annual DF of 1.05, which in turn is equivalent to a 5% APY. Must be at least 1 and less than 1.00001 (stored as 10000000000 and 10000100000 respectively), the latter being ca. 19,071% APY. The cap prevents the cumulative discount factors from blowing up.
 
 (3) ```STATUTE_CUSTOM_CONDITIONS```:
 
