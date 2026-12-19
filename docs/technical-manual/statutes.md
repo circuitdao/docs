@@ -213,7 +213,7 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (26) ```STATUTE_RECHARGE_AUCTION_MINIMUM_CRT_PRICE```:
 
-(27) ```STATUTE_RECHARGE_AUCTION_BID_TTL```:
+(27) ```STATUTE_RECHARGE_AUCTION_BID_TTL```: Must be greater than 0, so that a bid cannot be placed and settled in the same block.
 
 (28) ```STATUTE_RECHARGE_AUCTION_MINIMUM_BID```:
 
@@ -221,7 +221,7 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (30) ```STATUTE_SURPLUS_AUCTION_LOT```:
 
-(31) ```STATUTE_SURPLUS_AUCTION_BID_TTL```:
+(31) ```STATUTE_SURPLUS_AUCTION_BID_TTL```: Must be greater than 0, so that a bid cannot be placed and settled in the same block.
 
 (32) ```STATUTE_ANNOUNCER_REWARDS_INTERVAL_PRICE_UPDATES```:
 
