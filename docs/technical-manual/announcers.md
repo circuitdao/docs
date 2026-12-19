@@ -92,7 +92,7 @@ State variables (curried args) that can be updated in this way are:
 
 Changing the inner puzzle hash can be used to transfer the Announcer.
 
-An approved Announcer can be unilaterally disapproved by its data provider. Before the disapproval becomes effective, the **Announcer Cooldown** must have passed. This gives governance time to find a replacement data provider.
+An approved Announcer can be unilaterally disapproved by its data provider. Before the disapproval becomes effective, the **Announcer Cooldown** must have passed. This gives governance time to find a replacement data provider. When governance approves or disapproves an Announcer, any cooldown the data provider started ends, so the data provider of an Announcer that governance approved again has to wait out a full cooldown before a unilateral disapproval becomes effective.
 
 An approved Announcer must maintain a deposit at or above the Minimum Deposit. The deposit can be slashed by keepers under certain circumstances. See [penalize](../announcers#penalize) for more details. The configure operation allows data providers to increase or decrease the deposit. Since the deposit is slashable, it is generally recommended to not exceed the Minimum Deposit by a large amount. However, a small excess on top of the Minimum Deposit can reduce costs for well-behaved Announcers as it can be used to pay for transaction fees, making a separate fee coin spend unnecessary. If governance votes to increase the Minimum Deposit, data providers should top up their deposit in a timely manner to avoid getting penalized.
 
