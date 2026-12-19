@@ -37,7 +37,7 @@ Circuit protocol governance is conducted fully on-chain via CRT coins in **gover
 
 ![Governance timeline](./../../static/img/Governance_timeline_diagram.png)
 
-Once a proposal has been made, a **Veto Period** starts during which other CRT holders have the opportunity to veto the proposal. A veto succeeds if it is backed by more CRT than the original proposal. If the bill has not been vetoed by the end of the Veto Period, it is referred to as **enacted**. Once the **Implementation Delay** has passed, the bill can be **implemented**. Implementation replaces the existing Statute in the Statutes singleton with the bill, or, in the custom conditions case, announces the bill's value. If the bill is not implemented within the **Implementation Interval** it **lapses**. A bill can be **reset**, i.e. cancelled, by the proposer at any time as long as it has not been implemented yet.
+Once a proposal has been made, a **Veto Period** starts during which other CRT holders have the opportunity to veto the proposal. A veto succeeds if it is backed by more CRT than the **Veto Ratio** (a percentage, at most 100%) of the CRT backing the proposal. The Veto Ratio in force when a proposal is made applies to that proposal until it is vetoed, implemented, reset or lapses. If the bill has not been vetoed by the end of the Veto Period, it is referred to as **enacted**. Once the **Implementation Delay** has passed, the bill can be **implemented**. Implementation replaces the existing Statute in the Statutes singleton with the bill, or, in the custom conditions case, announces the bill's value. If the bill is not implemented within the **Implementation Interval** it **lapses**. A bill can be **reset**, i.e. cancelled, by the proposer at any time as long as it has not been implemented yet.
 
 Once all governance operations have concluded, governance mode can be exited subject to a **Governance Cooldown** period.
 
@@ -58,7 +58,7 @@ Constraints are an important safety measure, as they prevent sudden Statute chan
 
 The Proposal Threshold protects the protocol against spam proposals.
 
-A proposal can be blocked if within the Veto Period the proposal is vetoed by an amount of CRT larger than is backing the proposal. Once the Veto Period has passed without a successful veto, the protocol waits until the Implementation Delay period has passed before implementing the new Statute value (including any changes to the corresponding Constraints).
+A proposal can be blocked if within the Veto Period the proposal is vetoed by an amount of CRT larger than the Veto Ratio of the amount backing the proposal. Once the Veto Period has passed without a successful veto, the protocol waits until the Implementation Delay period has passed before implementing the new Statute value (including any changes to the corresponding Constraints).
 
 The Implementation Delay gives users time to withdraw their assets from the protocol in an orderly manner if they are unhappy with the changes made by the proposal. In particular, it protects users from a malicious governance takeover in which an attacker secretly accumulates a CRT stake large enough to make a proposal that cannot be vetoed. As governance takeovers are in general impossible to detect in advance, users of the protocol should keep in mind that a Statute may change to a value unacceptable to them after the Implementation Delay has passed. For example, a borrower may want to ensure that they can repay their loan within the Implementation Delay period for relevant Statutes.
 

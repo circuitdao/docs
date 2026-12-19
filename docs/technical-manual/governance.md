@@ -86,7 +86,7 @@ A governance coin in proposal mode can be reset to eve state by its owner via th
 
 ### Veto
 
-To veto a bill, the veto operation must be performed on the proposal coin containing the bill in question. At the same time, a veto coin must be spent with the announce veto operation as shown in the diagram below. The veto succeeds if the amount of CRT in the veto coin is greater than the amount of CRT in the proposal coin.
+To veto a bill, the veto operation must be performed on the proposal coin containing the bill in question. At the same time, a veto coin must be spent with the announce veto operation as shown in the diagram below. The veto succeeds if the amount of CRT in the veto coin is greater than the Veto Ratio of the amount of CRT in the proposal coin, i.e. if `veto_amount * 10000 > proposal_amount * veto_ratio_bps`. The Veto Ratio is taken from Statute ```GOVERNANCE_VETO_RATIO_BPS``` when the bill is proposed and stored in the bill parameters, so a later change of the Statute does not affect pending bills.
 
 ![Governance veto coin spends diagram](./../../static/img/Governance_veto_coin_spends_diagram.png)
 
@@ -100,7 +100,7 @@ Since the veto operation is performed not by the owner(s) of a governance coin, 
 
 ### Announce veto
 
-An announce veto operation is performed from a veto coin to veto the bill of a proposal coin. The veto succeeds if the amount of the veto coin is greater than the amount of the proposal coin. For details on the required coin spends see the [Veto section](#veto) as both operations must be performed in parallel.
+An announce veto operation is performed from a veto coin to veto the bill of a proposal coin. The veto succeeds if the amount of the veto coin is greater than the Veto Ratio of the amount of the proposal coin. For details on the required coin spends see the [Veto section](#veto) as both operations must be performed in parallel.
 
 Note that it is possible to perform the announce veto operation not only from governance coins in veto mode, but also from those in proposal mode. This prevents outcomes of governance votes that do not reflect the view of all CRT holders due to CRT tokens being tied up in an existing proposal. In a worst case scenario this could be exploited by an attacker, by creating innocuous proposals only to then try to push through a nefarious proposal when a large amount of CRT is tied up in support of the innocuous proposals.
 

@@ -247,6 +247,8 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (43) ```STATUTE_BLOCK_ISSUANCE```:
 
+(44) ```STATUTE_GOVERNANCE_VETO_RATIO_BPS```: Percentage (in BPS) of the proposal coin amount that a veto coin amount must exceed. Must be between 5000 and 10000. The value in force when a bill is proposed is stored in the bill and applies to that bill for its whole lifetime.
+
 
 ## Statutes Price:
 
