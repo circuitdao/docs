@@ -223,7 +223,7 @@ Current Statute values are shown on the dapp's Protocol page in the Statutes dro
 
 (31) ```STATUTE_SURPLUS_AUCTION_BID_TTL```: Must be greater than 0, so that a bid cannot be placed and settled in the same block.
 
-(32) ```STATUTE_ANNOUNCER_REWARDS_INTERVAL_PRICE_UPDATES```:
+(32) ```STATUTE_ANNOUNCER_REWARDS_INTERVAL_PRICE_UPDATES```: Minimum number of Statutes price updates between two Announcer Rewards distributions. Rewards can only be distributed while the Statute lies between the Announcer Registry's Minimum Reward Interval and Maximum Reward Interval (exclusive).
 
 (33) ```STATUTE_ANNOUNCER_REWARDS_PER_INTERVAL```:
 

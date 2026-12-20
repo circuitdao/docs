@@ -59,8 +59,10 @@ The amount of mCRT paid to each registered Announcer during a Rewards distributi
 
 The rate at which CRT rewards can accrue is capped by the **Maximum Reward per Interval** divided by the **Minimum Reward Interval**. Both parameters are fixed args of the Registry mod that are set at protocol launch and can never be changed. This caps the annual CRT supply growth from rewarding Announcers in perpetuity, giving CRT holders a guarantee on the maximum dilution they may suffer.
 
+A third fixed arg, **Maximum Reward Interval**, caps the **Rewards Interval** Statute. Rewards can't be distributed unless the Statute is below it. Since the Registry stores the Price Update Counter from which Rewards can next be distributed, this prevents a misconfigured Statute from stalling Rewards indefinitely. Governance can instead lower the Statute again. The Registry doesn't check the fixed args or the initial **Rewards Interval** Statute at launch, so the deployer must make sure that the Minimum Reward Interval is at least two below the Maximum Reward Interval, and that the initial Statute lies strictly between them.
+
 ```
-(mod (MAXIMUM_REWARD_PER_INTERVAL MINIMUM_REWARD_INTERVAL ... MOD_HASH ...) ...)
+(mod (MAXIMUM_REWARD_PER_INTERVAL MINIMUM_REWARD_INTERVAL MAXIMUM_REWARD_INTERVAL ... MOD_HASH ...) ...)
 ```
 
 :::note
@@ -78,6 +80,7 @@ Distributing Rewards increases the CRT supply.
 Fixed state:
 * ```MAXIMUM_REWARD_PER_INTERVAL```
 * ```MINIMUM_REWARD_INTERVAL```
+* ```MAXIMUM_REWARD_INTERVAL```
 * ```ATOM_ANNOUNCER_MOD_HASH```
 * ```CAT_MOD_HASH```
 * ```CRT_TAIL_MOD_HASH```
@@ -112,4 +115,4 @@ Being a custom singleton, the Announcer Registry requires a lineage proof when s
 * **Reward Interval**
     * Statute index: 32
     * Statute name: ```STATUTE_ANNOUNCER_REWARDS_INTERVAL_PRICE_UPDATES```
-    * considerations:
+    * considerations: Rewards can only be distributed while the Statute lies between the Registry's Minimum Reward Interval and Maximum Reward Interval (exclusive).
